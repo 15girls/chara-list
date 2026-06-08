@@ -454,6 +454,19 @@
 }
 
 
+.project-message{
+  max-width: 1200px;
+  margin: -6px auto 16px;
+  padding: 0 6px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: rgba(255,255,255,.68);
+  text-align: right;
+}
+
+.project-message.is-shown{
+  color: rgba(255,160,160,.92);
+}
 	
   </style>
 </head>
@@ -469,11 +482,16 @@
 
 <p class="legend">
   タップで詳細表示<br>
-  SUB = サブキャラクター（視点なし）
+　SUB = サブキャラクター（視点なし）<br>
+  「PROJECT UPDATE」で、物語進行後の状態を反映します。<br>
 </p>
 
 <div class="project-control">
-  <button id="advanceProject" class="project-button" type="button">プロジェクト進行 ▶</button>
+<button id="advanceProject" class="project-button" type="button">
+  PROJECT UPDATE ▶ 死亡者反映
+</button>
+</div>
+<div id="projectMessage" class="project-message" aria-live="polite"></div>
 </div>
 
   <main class="grid-container">
@@ -577,12 +595,16 @@
       <div class="char-name">中谷真苗</div>
     </div>
 
-    <div class="char-card dead-target" onclick="openModal('modal-ako')" role="button" tabindex="0">	  <div class="badges">
-	    <span class="badge participant">参加者</span></div>
-      <div class="death-mark">死亡</div>
-      <img src="200/ako.webp" alt="高見沢亜子">
-      <div class="char-name">高見沢亜子</div>
-    </div>
+
+<div class="char-card dead-target" onclick="openModal('modal-ako')" role="button" tabindex="0">
+  <div class="badges">
+    <span class="badge participant">参加者</span>
+  </div>
+  <div class="death-mark">死亡</div>
+  <img src="200/ako.webp" alt="高見沢亜子">
+  <div class="char-name">高見沢亜子</div>
+</div>
+
 
     <div class="char-card" onclick="openModal('modal-miyuki')" role="button" tabindex="0">
 	  <div class="badges">
@@ -1785,6 +1807,19 @@
     document.querySelectorAll(".dead-target").forEach(card => {
       card.classList.add("is-dead");
     });
+  });
+</script>
+
+
+<script>
+  document.getElementById("advanceProject").addEventListener("click", () => {
+    document.querySelectorAll(".dead-target").forEach(card => {
+      card.classList.add("is-dead");
+    });
+
+    const message = document.getElementById("projectMessage");
+    message.textContent = "PROJECT REDEMPTION：死亡者情報を更新しました。";
+    message.classList.add("is-shown");
   });
 </script>
 
