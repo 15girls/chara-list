@@ -393,6 +393,62 @@
 }
 
 	
+  
+/* ===== Mobile compact registry (4/5 columns) ===== */
+.mobile-density{ display: none; }
+
+@media (max-width: 640px){
+  body{ padding: 10px 8px 20px; }
+  header{ margin-bottom: 8px; padding: 8px 10px; border-radius: 10px; }
+  .header-top{ gap: 3px; }
+  h1{ font-size: 16px; }
+  .stamp{ font-size: 9px; }
+  .legend{ margin: 6px auto 8px; padding: 0 2px; font-size: 10px; letter-spacing: 0; line-height: 1.45; }
+
+  .project-control{ margin: 0 auto 5px; padding: 0 2px; justify-content: space-between; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .project-button{ padding: 7px 9px; font-size: 10px; letter-spacing: .02em; min-height: 34px; }
+  .mobile-density{ display: inline-flex; align-items: center; gap: 4px; }
+  .mobile-density button{
+    appearance: none; border: 1px solid var(--line); border-radius: 7px;
+    background: var(--panel); color: var(--text); font: inherit;
+    font-size: 12px; padding: 6px 9px; min-height: 34px; cursor: pointer;
+  }
+  .mobile-density button[aria-pressed="true"]{
+    background: rgba(75,120,200,.35); border-color: rgba(120,170,255,.8); color: #fff;
+  }
+  .mobile-density button:focus-visible{ outline: 2px solid #a9c7ff; outline-offset: 2px; }
+  .project-message{ margin: 0 auto 6px; padding: 0 2px; font-size: 10px; letter-spacing: 0; line-height: 1.4; min-height: 1.4em; }
+
+  .grid-container{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px; padding: 0;
+  }
+  .grid-container[data-density="5"]{ grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .grid-container > .char-card{ min-width: 0; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+  .grid-container > .char-card:hover{ transform: none; }
+  .grid-container > .char-card > .char-name{
+    font-size: 11px; line-height: 1.25; padding: 4px 1px 5px; letter-spacing: 0;
+  }
+  .grid-container[data-density="5"] > .char-card > .char-name{ font-size: 10px; padding: 3px 0 4px; }
+  .grid-container .badges{ top: 3px; left: 3px; gap: 2px; }
+  .grid-container .badge{ font-size: 9px; letter-spacing: 0; line-height: 1.1; padding: 2px 3px; box-shadow: none; }
+  .grid-container .mark.sub{ top: 3px; right: 3px; font-size: 8px; line-height: 1.1; padding: 2px; letter-spacing: 0; border-radius: 4px; box-shadow: none; }
+  .grid-container .death-mark{ right: 3px; bottom: 27px; font-size: 10px; padding: 2px 4px; letter-spacing: .04em; border-radius: 5px; }
+  .grid-container[data-density="5"] .badges{ top: 2px; left: 2px; }
+  .grid-container[data-density="5"] .badge{ font-size: 8px; padding: 2px; }
+  .grid-container[data-density="5"] .mark.sub{ top: 2px; right: 2px; font-size: 7px; padding: 1px; }
+  .grid-container[data-density="5"] .death-mark{ right: 2px; bottom: 23px; font-size: 9px; padding: 2px 3px; }
+}
+
+
+/* Standalone controls for the introductory registry: no desktop footprint. */
+.mobile-density-only{ display: none; }
+@media (max-width: 640px){
+  .mobile-density-only{
+    max-width: 1200px; margin: 0 auto 8px; padding: 0 2px;
+    display: flex; justify-content: flex-start;
+  }
+}
   </style>
 </head>
 
@@ -409,6 +465,13 @@
 タップで詳細表示<br>
 SUB = サブキャラクター（視点なし）
 </p>
+
+  <div class="mobile-density-only">
+<div class="mobile-density" role="group" aria-label="一覧の列数">
+  <button type="button" data-mobile-density="4" aria-pressed="true">4列</button>
+  <button type="button" data-mobile-density="5" aria-pressed="false">5列</button>
+</div>
+</div>
 
   <main class="grid-container">
 
@@ -1382,5 +1445,34 @@ SUB = サブキャラクター（視点なし）
 
 
 
+<script>
+  // Remember the chosen mobile density across all registry pages.
+  (() => {
+    const grid = document.querySelector(".grid-container");
+    const buttons = document.querySelectorAll("[data-mobile-density]");
+    const storageKey = "15girls.registry.mobileDensity";
+    if (!grid || !buttons.length) return;
+
+    function applyDensity(value) {
+      const density = value === "5" ? "5" : "4";
+      grid.dataset.density = density;
+      buttons.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.mobileDensity === density));
+      });
+    }
+
+    let saved = "4";
+    try { saved = localStorage.getItem(storageKey) || "4"; } catch (_) {}
+    applyDensity(saved);
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const density = button.dataset.mobileDensity;
+        applyDensity(density);
+        try { localStorage.setItem(storageKey, density); } catch (_) {}
+      });
+    });
+  })();
+</script>
 </body>
 </html>
