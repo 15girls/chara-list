@@ -782,6 +782,17 @@
     </div>
 
 
+    <div class="char-card dead-target" onclick="openModal('modal-haru')" role="button" tabindex="0">
+      <div class="badges">
+        <span class="badge intruder">流入者</span>
+      </div>
+      <div class="mark sub">SUB</div>
+      <div class="death-mark">死亡</div>
+      <img src="200/haru.webp" alt="碧津晴">
+      <div class="char-name">碧津晴</div>
+    </div>
+	
+	
     <div class="char-card" onclick="openModal('modal-mahiru')" role="button" tabindex="0">
       <div class="badges">
         <span class="badge staff">関係者</span>
@@ -818,17 +829,6 @@
     </div>
 
 
-    <div class="char-card dead-target" onclick="openModal('modal-haru')" role="button" tabindex="0">
-      <div class="badges">
-        <span class="badge intruder">流入者</span>
-      </div>
-      <div class="mark sub">SUB</div>
-      <div class="death-mark">死亡</div>
-      <img src="200/haru.webp" alt="碧津晴">
-      <div class="char-name">碧津晴</div>
-    </div>
-	
-	
 	<div class="char-card dead-target" onclick="openModal('modal-kayama')" role="button" tabindex="0">
 	  <div class="badges">
 	    <span class="badge staff">元関係者</span>
@@ -2001,6 +2001,55 @@
 </div>
 
 
+<!-- ===== Modal: Haru ===== -->
+<div id="modal-haru" class="modal" aria-hidden="true">
+  <div class="modal-overlay" data-close></div>
+
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="碧津晴 詳細">
+    <div class="modal-close">
+      <button type="button" data-close>×</button>
+    </div>
+
+    <div class="modal-body">
+
+      <h3 class="chara-name">
+        <ruby>碧津 晴<rp>(</rp><rt>あおつ　はる</rt><rp>)</rp></ruby>
+      </h3>
+
+      <div class="chara-card">
+        <div class="chara-layout">
+
+          <figure class="chara-portrait">
+            <img src="original/31.webp" alt="碧津晴">
+          </figure>
+
+          <div class="chara-info">
+
+            <dl class="chara-stats">
+              <dt>年齢</dt><dd>15歳</dd>
+              <dt>血液型</dt><dd>A型</dd>
+              <dt>誕生日</dt><dd>4/26</dd>
+              <dt>身長</dt><dd>152cm</dd>
+            </dl>
+
+            <p class="chara-tagline">君だけを守る、小さなナイト</p>
+
+            <p class="chara-desc">
+              神楽由伊の幼馴染であり、恋人でもある。<br>
+男勝りで一途な少女。大好きな由伊を守ることを何よりも大切にしている。
+            </p>
+            <p class="chara-note">※SUB CHARACTER（視点なし）</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
 <!-- ===== Modal: Mahiru ===== -->
 <div id="modal-mahiru" class="modal" aria-hidden="true">
   <div class="modal-overlay" data-close></div>
@@ -2183,55 +2232,6 @@
     </div>
   </div>
 </div>
-
-
-<!-- ===== Modal: Haru ===== -->
-<div id="modal-haru" class="modal" aria-hidden="true">
-  <div class="modal-overlay" data-close></div>
-
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="碧津晴 詳細">
-    <div class="modal-close">
-      <button type="button" data-close>×</button>
-    </div>
-
-    <div class="modal-body">
-
-      <h3 class="chara-name">
-        <ruby>碧津 晴<rp>(</rp><rt>あおつ　はる</rt><rp>)</rp></ruby>
-      </h3>
-
-      <div class="chara-card">
-        <div class="chara-layout">
-
-          <figure class="chara-portrait">
-            <img src="original/31.webp" alt="碧津晴">
-          </figure>
-
-          <div class="chara-info">
-
-            <dl class="chara-stats">
-              <dt>年齢</dt><dd>15歳</dd>
-              <dt>血液型</dt><dd>A型</dd>
-              <dt>誕生日</dt><dd>4/26</dd>
-              <dt>身長</dt><dd>152cm</dd>
-            </dl>
-
-            <p class="chara-tagline">君だけを守る、小さなナイト</p>
-
-            <p class="chara-desc">
-              神楽由伊の幼馴染であり、恋人でもある。<br>
-男勝りで一途な少女。大好きな由伊を守ることを何よりも大切にしている。
-            </p>
-            <p class="chara-note">※SUB CHARACTER（視点なし）</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
 
 
 <!-- ===== Modal: Kayama ===== -->
